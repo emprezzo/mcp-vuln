@@ -11,10 +11,9 @@ commit until that PR merges. Read STATE.md for the exact revision and checks.
 
 ## Continue this work
 
-1. Verify against the live GitHub Advisory API. Every test so far used a fake API;
-   the response fields were checked against GitHub's documentation, not a real call.
-2. Merge PR #1 once the live check passes.
-3. Then take the next slice from "Scope still to develop" in PROJECT.md, using the
+1. A live lookup against the GitHub Advisory API passed on 2026-12-08 (see STATE.md).
+   Merge PR #1 if it is still open.
+2. Then take the next slice from "Scope still to develop" in PROJECT.md, using the
    [mcp-tool-increment skill](.agents/skills/mcp-tool-increment/SKILL.md).
 
 Preserve: tool names and output fields, read-only tools, offline tests, input
