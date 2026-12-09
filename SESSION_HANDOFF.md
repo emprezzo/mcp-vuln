@@ -5,14 +5,14 @@ repository. This is a project summary, not a chat transcript. Read
 [PROJECT.md](PROJECT.md), [STATE.md](STATE.md), then [AGENTS.md](AGENTS.md).
 Inspect the current Git state, PRs and CI before continuing.
 
-Baseline: the first implementation is on branch `feat/vuln-mcp-server` in
-[PR #1](https://github.com/emprezzo/mcp-vuln/pull/1). `main` holds only a starter
-commit until that PR merges. Read STATE.md for the exact revision and checks.
+Baseline: the first implementation merged to `main` in
+[PR #1](https://github.com/emprezzo/mcp-vuln/pull/1) (merge commit 2e2e483).
+A live lookup against the GitHub Advisory API passed on 2026-12-08. Read STATE.md
+for the current branch, open PRs and checks.
 
 ## Continue this work
 
-1. A live lookup against the GitHub Advisory API passed on 2026-12-08 (see STATE.md).
-   Merge PR #1 if it is still open.
+1. Run the next action in STATE.md.
 2. Then take the next slice from "Scope still to develop" in PROJECT.md, using the
    [mcp-tool-increment skill](.agents/skills/mcp-tool-increment/SKILL.md).
 

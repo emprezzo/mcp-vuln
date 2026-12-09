@@ -44,7 +44,7 @@ vuln-mcp --port 8000               # HTTP: MCP at /mcp, REST at /v1, Swagger doc
 curl "localhost:8000/v1/check?ecosystem=pip&package=requests&version=2.19.0"
 ```
 
-Claude Code: `claude mcp add vuln-check -- vuln-mcp --stdio`
+To use it from Copilot or Claude Code, see [Connect your AI assistant](#connect-your-ai-assistant).
 
 | Env var | Default | Purpose |
 |---|---|---|
@@ -53,6 +53,61 @@ Claude Code: `claude mcp add vuln-check -- vuln-mcp --stdio`
 | `VULN_MCP_CACHE_TTL_HOURS` | `6` | How long a lookup is reused before GitHub is asked again |
 | `VULN_MCP_API_KEY` | none | If set, HTTP callers must send `Authorization: Bearer <key>` |
 | `VULN_MCP_ALLOWED_HOSTS` | localhost | Host headers `/mcp` accepts (DNS-rebinding protection) |
+
+## Connect your AI assistant
+
+There are two ways to connect. Use the **shared service** if your team runs one;
+use **local** to develop or try the server on your own machine.
+
+### Shared service (no install)
+
+Replace `vuln-mcp.example.com` with your deployment's hostname.
+
+**VS Code (GitHub Copilot):** add this to `.vscode/mcp.json` in a repo, or run
+**MCP: Open User Configuration** to use it in every project.
+
+```json
+{
+  "inputs": [
+    { "id": "vuln-key", "type": "promptString", "description": "vuln-mcp API key", "password": true }
+  ],
+  "servers": {
+    "vuln-check": {
+      "type": "http",
+      "url": "https://vuln-mcp.example.com/mcp",
+      "headers": { "Authorization": "Bearer ${input:vuln-key}" }
+    }
+  }
+}
+```
+
+VS Code asks for the key once and stores it securely. Open Copilot Chat in Agent mode;
+the three tools appear under the tools icon.
+
+**Claude Code:**
+
+```bash
+claude mcp add --transport http vuln-check https://vuln-mcp.example.com/mcp \
+  --header "Authorization: Bearer $VULN_MCP_API_KEY"
+```
+
+Add `--scope project` to write the entry to `.mcp.json`, so everyone who clones the
+repo gets the server.
+
+Leave out the key (`inputs` and `headers` in VS Code, `--header` in Claude Code) if
+the deployment does not set `VULN_MCP_API_KEY`. The deployment must list its hostname
+in `VULN_MCP_ALLOWED_HOSTS`; otherwise clients get HTTP 421.
+
+### Local (stdio)
+
+Install as in [Run it](#run-it). The repo's [`.vscode/mcp.json`](.vscode/mcp.json)
+already starts `vuln-mcp --stdio` and asks for an optional GitHub token. For Claude
+Code, run `claude mcp add vuln-check -- vuln-mcp --stdio`.
+
+### Check that it works
+
+Ask the assistant: *"Is requests 2.19.0 vulnerable?"* It should call `check_package`
+and report findings with fix versions and a recommended upgrade.
 
 ## Design decisions
 
