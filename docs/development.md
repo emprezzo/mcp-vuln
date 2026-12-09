@@ -19,6 +19,9 @@ curl "localhost:8000/v1/check?ecosystem=pip&package=requests&version=2.19.0"
 
 CI ([workflow](../.github/workflows/ci.yml)) runs ruff, pytest on Python 3.11 to 3.13,
 `pip-audit`, and a Docker health-check smoke test on every push to `main` and every PR.
+After CI passes on `main` or a `v*.*.*` tag, the [publish workflow](../.github/workflows/publish.yml)
+pushes a signed image to GitHub Container Registry. See the
+[deployment guide](deployment.md) for running it on Kubernetes.
 
 ## Checkpoint and handoff
 
