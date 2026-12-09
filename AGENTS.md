@@ -10,6 +10,7 @@ then open the guidance for your task before editing.
 | Add or change an MCP tool, REST route, or ecosystem behavior | [Architecture](docs/development.md#architecture) and the [mcp-tool-increment skill](.agents/skills/mcp-tool-increment/SKILL.md) |
 | Change the SQL schema, cache, or audit log | [SQL cache](docs/development.md#sql-cache-and-audit-log) and [`schema.sql`](src/vuln_mcp/schema.sql) |
 | Change auth, host checks, or the container | [Security boundaries](docs/development.md#security-boundaries) and the [Dockerfile](Dockerfile) |
+| Publish the image or change the deployment | [Deployment guide](docs/deployment.md) and the [publish workflow](.github/workflows/publish.yml) |
 | Run checks or prepare a PR | [Development and validation](docs/development.md) and the [CI workflow](.github/workflows/ci.yml) |
 
 - Plan before editing. Make small, tested changes. Preserve the tool names, their
