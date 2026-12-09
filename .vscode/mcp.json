@@ -1,0 +1,18 @@
+{
+  "inputs": [
+    {
+      "id": "github-token",
+      "type": "promptString",
+      "description": "GitHub token (read-only, no scopes needed) for a higher rate limit",
+      "password": true
+    }
+  ],
+  "servers": {
+    "vuln-check": {
+      "type": "stdio",
+      "command": "vuln-mcp",
+      "args": ["--stdio"],
+      "env": { "GITHUB_TOKEN": "${input:github-token}" }
+    }
+  }
+}
